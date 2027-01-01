@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+    --background: #f1f5f9;
+    --foreground: #0f172a;
+    --sidebar-bg: #ffffff;
+    --panel-bg: #ffffff;
+    --panel-hover: #e2e8f0;
+    --border-color: #cbd5e1;
+    --brand: #2563eb;
+    --brand-glow: rgba(37, 99, 235, 0.25);
+    --ai-primary: #0891b2;
+    --ai-glow: rgba(8, 145, 178, 0.2);
+    --success: #059669;
+    --danger: #e11d48;
+    --warning: #d97706;
+    --muted: #475569;
+}
+
+.dark {
+    --background: #060b15;
+    --foreground: #f0f4fc;
+    --sidebar-bg: #070e1c;
+    --panel-bg: #0a1324;
+    --panel-hover: #12213d;
+    --border-color: #1a2942;
+    --brand: #3b82f6;
+    --brand-glow: rgba(59, 130, 246, 0.35);
+    --ai-primary: #06b6d4;
+    --ai-glow: rgba(6, 182, 212, 0.25);
+    --success: #10b981;
+    --danger: #f43f5e;
+    --warning: #f59e0b;
+    --muted: #94a3b8;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.text-gray-500,
+.text-gray-400 {
+    color: var(--muted) !important;
+}
+
+/* Multi-color Vibrant Card Classes for Light Mode */
+.glass-panel {
+    background: var(--panel-bg);
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease-in-out;
+}
+
+.dark .glass-panel {
+    background: linear-gradient(145deg, rgba(13, 23, 42, 0.9), rgba(9, 16, 30, 0.95));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    border-width: 1px;
+}
+
+.glass-panel:hover {
+    border-color: var(--brand);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand);
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide Next.js dev indicator badge overlay (black circle N at bottom left) */
+nextjs-portal,
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+div[class*="nextjs"],
+#__next-build-watcher {
+    display: none !important;
+}
